@@ -1,21 +1,19 @@
 # Asesor de Pruebas de Hipótesis (OpenAI + Streamlit)
 
-Agente conversacional que ayuda a estudiantes de posgrado de minería de datos a **elegir, plantear e interpretar** una prueba de hipótesis. Responde solo cuando el usuario consulta y se basa en un conjunto acotado de reglas (`conocimiento/reglas_pruebas.md`).
+Agente conversacional que ayuda a estudiantes de posgrado de minería de datos a **elegir, plantear e interpretar** una prueba de hipótesis. Responde solo cuando el usuario consulta y se basa en un conjunto acotado de reglas (`reglas_pruebas.md`).
 
-Autor: Emmanuel Escobar Ramírez · Matrícula 687034 · Minería de Datos (Posgrado), UDEM.
+Equipo: Emmanuel Escobar Ramírez (687034) y Victor Jesús Espejo de Llano (687074) · Maestría en Análisis e Inteligencia de Negocios · Minería de Datos, UDEM.
 
 ## Estructura
+Todos los archivos van en la misma carpeta (sin subcarpetas), para subirlos fácil a GitHub.
 ```
-asesor_pruebas/
-├── app.py                      # interfaz Streamlit (chat)
-├── pages/2_Pruebas.py          # página para correr las pruebas y descargar resultados
-├── agent.py                    # instrucciones, validación, llamada a OpenAI y manejo de errores
-├── conocimiento/reglas_pruebas.md   # datos de referencia del agente
-├── run_tests.py                # corre los casos de prueba contra el modelo real
-├── tests/test_agent.py         # pruebas offline (sin API)
-├── pruebas/                    # aquí se guardan los resultados de run_tests.py
-├── requirements.txt
-└── .streamlit/secrets.toml.example
+app.py              # interfaz Streamlit: vista "Asesor" (chat) y vista "Pruebas"
+agent.py            # instrucciones, validación, llamada a OpenAI y manejo de errores
+reglas_pruebas.md   # datos de referencia del agente
+run_tests.py        # casos de prueba (desde la app o por consola)
+test_agent.py       # pruebas offline, sin API
+requirements.txt
+secrets.toml.example
 ```
 
 ## Requisitos
@@ -34,7 +32,7 @@ pip install -r requirements.txt
 ```
 
 ## Configurar la clave (no se incluye en el código)
-Opción A, `st.secrets`: copia `.streamlit/secrets.toml.example` como `.streamlit/secrets.toml` y escribe tu clave.
+Opción A, `st.secrets`: crea la carpeta `.streamlit`, copia ahí `secrets.toml.example` como `secrets.toml` y escribe tu clave.
 Opción B, variable de entorno:
 ```bash
 export OPENAI_API_KEY="tu-clave"          # macOS/Linux
@@ -52,11 +50,11 @@ Se abre en `http://localhost:8501`.
 1. Sube estos archivos a un repositorio de GitHub.
 2. En https://share.streamlit.io elige *Create app*, el repositorio y `app.py` como archivo principal.
 3. En *Advanced settings → Secrets* escribe `OPENAI_API_KEY = "tu-clave"` y despliega.
-4. La página **Pruebas** del menú lateral corre los casos y descarga los resultados.
+4. La sección **Pruebas** de la barra lateral corre los casos y descarga los resultados.
 
 ## Pruebas
 ```bash
-python -m unittest discover tests     # lógica local, sin costo
+python -m unittest test_agent         # lógica local, sin costo
 python run_tests.py                   # 7 casos con el modelo real + 2 de validación local
 ```
 `run_tests.py` genera `pruebas/resultados_pruebas.csv` y `pruebas/resultados_pruebas.md` con la entrada, la etiqueta esperada, la obtenida, la respuesta y una columna para la valoración manual.

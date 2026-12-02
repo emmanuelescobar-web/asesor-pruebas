@@ -29,7 +29,7 @@ CASOS = [
      "RECOMENDACIÓN", "pareada"),
     ("P4", "Interpretación de un resultado",
      "Obtuve t = 2.10 con p = 0.04 y g de Hedges = 0.15 con 900 observaciones por grupo. ¿Cómo lo interpreto?",
-     "RECOMENDACIÓN", "práctica"),
+     "INTERPRETACIÓN", "práctica"),
     ("P5", "Ambigua",
      "Quiero comparar mis datos de ventas. ¿Qué prueba uso?",
      "NECESITO ACLARAR", ""),
